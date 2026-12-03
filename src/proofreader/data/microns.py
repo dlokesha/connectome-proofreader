@@ -15,8 +15,11 @@ def client(datastack: str = DATASTACK):
 
 
 def edit_history(root_id: int):
-    """Return the merge and split edits that produced this root. This is the ground truth."""
-    return client().chunkedgraph.get_tabular_change_log(root_id)
+    """Return a DataFrame of the merge and split edits that produced this root.
+
+    This is the ground truth. CAVEclient returns a dict of DataFrames keyed by root ID.
+    """
+    return client().chunkedgraph.get_tabular_change_log(root_id)[int(root_id)]
 
 
 def mesh(root_id: int):

@@ -36,7 +36,7 @@ docs/        roadmap, data notes, design decisions
 ## Quickstart
 
 ```bash
-git clone https://github.com/<your-username>/connectome-proofreader.git
+git clone https://github.com/dlokesha/connectome-proofreader.git
 cd connectome-proofreader
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"

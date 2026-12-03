@@ -11,6 +11,14 @@ class ErrorType(str, Enum):
     SPLIT = "split"  # one neuron cut into several segments
 
 
+class Action(str, Enum):
+    """What to do about a flag. NO_ERROR means the flag was a false alarm."""
+
+    SPLIT = "split"
+    MERGE = "merge"
+    NO_ERROR = "no_error"
+
+
 @dataclass
 class Flag:
     """A location the detector thinks is suspicious."""
@@ -27,7 +35,7 @@ class FixProposal:
     """What the agent wants to do about a flag."""
 
     flag: Flag
-    action: ErrorType
+    action: Action
     # For a split: points on either side of the cut. For a merge: the partner segment.
     sources_nm: list[tuple[float, float, float]] = field(default_factory=list)
     sinks_nm: list[tuple[float, float, float]] = field(default_factory=list)

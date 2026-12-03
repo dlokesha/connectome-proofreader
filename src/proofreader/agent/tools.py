@@ -5,6 +5,8 @@ Keep these small and deterministic. The agent's job is judgment, not plumbing.
 
 from __future__ import annotations
 
+from proofreader.types import Action
+
 TOOL_SPECS = [
     {
         "name": "get_local_skeleton",
@@ -49,7 +51,7 @@ TOOL_SPECS = [
         "input_schema": {
             "type": "object",
             "properties": {
-                "action": {"type": "string", "enum": ["split", "merge", "no_error"]},
+                "action": {"type": "string", "enum": [a.value for a in Action]},
                 "merge_partner_id": {"type": "integer"},
                 "sources_nm": {"type": "array"},
                 "sinks_nm": {"type": "array"},
