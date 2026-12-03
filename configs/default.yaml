@@ -1,0 +1,17 @@
+dataset:
+  name: microns
+  datastack: minnie65_public
+  cache_dir: data/
+
+detect:
+  method: heuristic   # heuristic | learned
+  max_flags_per_neuron: 20
+
+agent:
+  model: claude-sonnet-5-5
+  max_steps: 8
+  require_human_confirm: true
+
+eval:
+  split_by: region
+  seed: 0

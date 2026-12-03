@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data and outputs
+data/*
+!data/.gitkeep
+outputs/
+runs/
+checkpoints/
+*.h5
+*.npz
+*.ply
+*.obj
+
+# Secrets
+.env
+*token*.json
+.cloudvolume/
+
+# OS
+.DS_Store
