@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install numpy networkx pyyaml pytest ruff
+      - run: pip install numpy pandas networkx pyyaml pytest ruff
       - run: pip install -e . --no-deps
-      - run: ruff check src tests
+      - run: ruff check src tests scripts
       - run: pytest

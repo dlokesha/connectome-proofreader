@@ -1,6 +1,7 @@
 dataset:
   name: microns
   datastack: minnie65_public
+  version: 1300
   cache_dir: data/
 
 detect:

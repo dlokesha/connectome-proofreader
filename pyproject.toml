@@ -23,6 +23,7 @@ dependencies = [
 ml = ["torch", "torch-geometric"]
 agent = ["anthropic"]
 viz = ["neuroglancer", "matplotlib"]
+notebook = ["jupyterlab", "matplotlib"]
 dev = ["pytest", "ruff"]
 
 [tool.setuptools.packages.find]
