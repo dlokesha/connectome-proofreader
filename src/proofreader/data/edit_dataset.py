@@ -111,7 +111,8 @@ def flag_near_duplicates(
     for _, group in edits.groupby(["neuron_root_id", "error_type"]):
         group = group.sort_values("timestamp")
         pts = group[XYZ].to_numpy(float)
-        t = group["timestamp"].astype("int64").to_numpy() / 1e9
+        timestamps = group["timestamp"]
+        t = (timestamps - timestamps.min()).dt.total_seconds().to_numpy()
         for i in range(1, len(group)):
             earlier = slice(0, i)
             close = np.linalg.norm(pts[earlier] - pts[i], axis=1) <= dist_nm

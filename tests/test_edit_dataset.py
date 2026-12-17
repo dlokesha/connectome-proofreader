@@ -40,13 +40,14 @@ def test_label_edits_finds_compartment_and_distances():
     np.testing.assert_allclose(out["from_soma_nm"][1], 900)
 
 
-def test_near_duplicates_need_same_neuron_type_place_and_time():
+@pytest.mark.parametrize("unit", ["ns", "us", "ms"])
+def test_near_duplicates_need_same_neuron_type_place_and_time(unit):
     times = ["00:00", "00:02", "01:00", "00:03", "00:01"]
     edits = pd.DataFrame(
         {
             "neuron_root_id": [1, 1, 1, 1, 2],
             "error_type": ["split", "split", "split", "merge", "split"],
-            "timestamp": pd.to_datetime([f"2024-01-01 {t}" for t in times], utc=True),
+            "timestamp": pd.to_datetime([f"2024-01-01 {t}" for t in times], utc=True).as_unit(unit),
             "x_nm": [0.0, 500, 0, 0, 0], "y_nm": [0.0] * 5, "z_nm": [0.0] * 5,
         }
     )
