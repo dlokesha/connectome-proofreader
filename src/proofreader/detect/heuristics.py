@@ -30,3 +30,28 @@ def abrupt_endpoints(
                 Flag(segment_id, tuple(positions[node]), ErrorType.SPLIT, score=1.0 / (1 + length))
             )
     return flags
+
+
+def closest_gap(left_nm, right_nm):
+    """Return the midpoint of the closest two L2 vertices from distinct candidate roots.
+
+    Each argument is a local N x 3 point cloud in nanometres. The caller supplies
+    the pair, not an edit coordinate. Abstain when either patch is empty.
+    """
+    import numpy as np
+
+    a, b = (np.asarray(points, dtype=float) for points in (left_nm, right_nm))
+    if not a.size or not b.size:
+        return None
+    for points in (a, b):
+        if points.ndim != 2 or points.shape[1] != 3 or not np.isfinite(points).all():
+            raise ValueError("Expected finite N x 3 coordinates")
+    best = np.inf
+    midpoint = None
+    for point in a:
+        distances = np.sum((b - point) ** 2, axis=1)
+        j = distances.argmin()
+        if distances[j] < best:
+            best = distances[j]
+            midpoint = (point + b[j]) / 2
+    return midpoint

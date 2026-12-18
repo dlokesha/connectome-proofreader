@@ -50,3 +50,9 @@ Early setup. See [`docs/roadmap.md`](docs/roadmap.md).
 ## License
 
 MIT
+
+## Explore the results
+
+- [Phase 1 notebook](notebooks/01_phase1_audit.ipynb) audits labels and spatial splits for 40 neurons.
+- [Phase 2 notebook](notebooks/02_split_baseline.ipynb) compares split localization rules on 30 known validation repairs.
+- [Three.js neuron explorer](viewer/) shows a reconstructed MICrONS surface, skeleton and three pre-repair examples.
